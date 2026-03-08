@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeFlash ⚡️ - IA Gerador de UI</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <button class="btn-novo" onclick="window.location.reload()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"></path></svg>
+                Novo Chat
+            </button>
+        </div>
+        
+        <div class="historico-container">
+            <div class="historico-topo">
+                <span class="historico-titulo">Recentes</span>
+                <button onclick="window.limparTodoHistorico()" class="btn-limpar-tudo">Limpar</button>
+            </div>
+            <div id="lista-historico" class="lista-historico">
+                </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="perfil-fake">CF</div>
+            <div class="status-versao">
+                <span class="app-name">CodeFlash</span>
+                <span class="version-tag">v1.0</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="workspace">
+        
+        <div id="welcome-screen" class="welcome-screen">
+            <h1>Code<span>Flash</span>⚡️</h1>
+            <p>Como posso te ajudar a programar hoje?</p>
+        </div>
+
+        <div id="container-resultado" class="container-resultado" style="display: none;">
+            
+            <div class="coluna-preview">
+                <div class="header-doc">
+                    <h3>Preview Instantâneo</h3>
+                    <button id="btn-baixar" class="btn-doc-acao">Baixar HTML</button>
+                </div>
+                <div id="preview-wrapper" class="preview-wrapper">
+                    <iframe id="resultado-codigo" class="iframe-lindo"></iframe>
+                    
+                    <div id="loader-preview" class="preview-loading" style="display: none;">
+                        <div class="spinner-loop"></div>
+                        <span>CONSTRUINDO INTERFACE...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coluna-codigo">
+                <div class="header-doc">
+                    <h3>Código-Fonte</h3>
+                    <button id="btn-copiar" class="btn-doc-acao">Copiar</button>
+                </div>
+                <div id="codigo-wrapper" class="codigo-wrapper">
+                    <pre><code id="bloco-codigo" class="language-html"></code></pre>
+                    
+                    <div id="loader-codigo" class="loading-skeleton" style="display: none;">
+                        <div class="skeleton-line"></div>
+                        <div class="skeleton-line medium"></div>
+                        <div class="skeleton-line short"></div>
+                        <div class="skeleton-line"></div>
+                        <div class="skeleton-line medium"></div>
+                        <div class="skeleton-line"></div>
+                        <div class="skeleton-line short"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="zona-input">
+            <div class="input-container">
+                <div class="input-pílula">
+                    <textarea id="prompt-principal" class="caixa-texto-chat" rows="1" placeholder="Descreva sua interface..."></textarea>
+                    <button class="botao-enviar" onclick="handleGerar()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+                    </button>
+                </div>
+                <div class="ajuda-input">Pressione <strong>Enter</strong> para gerar.</div>
+            </div>
+        </footer>
+
+        <div id="barra-refinar" class="barra-refinar">
+            <div class="refinar-content">
+                <span class="emoji-magia">🪄</span>
+                <input type="text" id="input-refinar" placeholder="Refinar projeto (ex: mude para azul)...">
+                <button id="btn-refinar-acao" onclick="executarRefinamento()">Aplicar Ajuste</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
